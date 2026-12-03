@@ -1,75 +1,62 @@
-# README
+# mysql-course
 
-_Read this in other languages:_
-[_English_](README.en-US.md)
+[![License](https://img.shields.io/badge/license-MIT%2BCC--BY--SA%204.0-blue.svg)](LICENSE)
 
-这是GeekHour的《一小时MySQL入门课程》中的配套数据，包括了课程中使用的SQL语句和数据文件。
+GeekHour《一小时 MySQL 入门课程》的配套数据：课程里用到的 SQL 语句和数据文件。
 
-## Course Links
+_Read this in other languages: [English](README.en-US.md)_
 
-* [YouTube](https://youtu.be/nZlH5in_660)
-* [B站](https://www.bilibili.com/video/BV1AX4y147tA/)
+## 课程链接
 
+- [YouTube](https://youtu.be/nZlH5in_660)
+- [B站](https://www.bilibili.com/video/BV1AX4y147tA/)
 
-## 数据的导入方法：
+## 📁 数据文件
 
-安装好MySQL之后，进入MySQL的命令行界面，创建一个名为game的数据库：
-```sql
-create database game;
-```
+| 文件 | 内容 |
+| --- | --- |
+| `data/game.sql` | 课程主线示例：三国题材游戏武将数据 |
+| `data/city_data.sql` | 中国省市区三级联动数据，含经纬度与身份证前六位 |
+| `data/company.sql` | MySQL 官方示例：公司员工数据 |
+| `data/sakila.sql` | MySQL 官方示例：电影租赁数据（约 9 MB） |
+| `data/shop.sql` | 简单电商数据：商品、订单、用户 |
+| `data/sale.sql` | 销售数据 |
+| `data/world.sql` | MySQL 官方示例：世界国家与城市 |
 
-然后退出MySQL的命令行界面，在终端中执行如下命令来导入数据：
+## 📦 导入方法
+
+装好 MySQL 后，先建库，再用命令行导入：
+
 ```bash
-mysql -u root -p game < game.sql
+# 1. 建库（也可以进 mysql 里执行 CREATE DATABASE game;）
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS game;"
+
+# 2. 导入（-p 后面会提示输密码）
+mysql -u root -p game < data/game.sql
 ```
 
-示例演示：
-![Alt text](./img/mysql-import.png)
+导入别的数据集同理，把文件名换掉即可，例如：
 
-数据：
-![Alt text](./img/database-snip.png)
-
-
-## 数据的导入方法：
-
-安装好MySQL之后，进入MySQL的命令行界面并按照下面的步骤来创建一个数据库：
-
-1. 打开终端，输入如下命令来登录MySQL：
 ```bash
-mysql -u your_username -p
-```
-将your_username替换为你的MySQL用户名，然后会提示你输入MySQL密码。
-
-登录成功后，你应该会看到MySQL的提示符：
-```css
-mysql>
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS shop;"
+mysql -u root -p shop < data/shop.sql
 ```
 
-2. 输入如下命令来创建一个名为game的数据库：
-```sql
-CREATE DATABASE game;
-```
-3. 你可以通过如下命令来确认数据库是否创建成功：
+导入后可以进 `mysql` 确认：
+
 ```sql
 SHOW DATABASES;
-```
-4. 退出MySQL的命令行界面：
-```sql
-exit;
-```
-5. 在终端中执行如下命令来导入数据：
-```bash
-mysql -u root -p game < game.sql
+USE game;
+SHOW TABLES;
 ```
 
-里面还有一些其他数据，可以用来练习：
+![导入示例](./img/mysql-import.png)
+![数据库示例](./img/database-snip.png)
 
-* city_data：中国省市区三级联动数据，包括各区域的经纬度和身份证前六位。
-* game.npc： 三国题材游戏武将数据。
-* company：  MySQL官方提供的示例公司数据。
-* sakila：   MySQL官方提供的示例电影租赁数据。
-* shop：     一个简单的电商数据，包括商品、订单、用户等信息。
-* world：    MySQL官方提供的示例世界国家和城市数据。
+## 示例
 
-示例：
-![Alt text](./img/sango.png)
+![三国数据示例](./img/sango.png)
+
+## 📄 许可证
+
+见 [LICENSE](LICENSE)。
