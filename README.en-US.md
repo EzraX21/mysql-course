@@ -57,4 +57,21 @@ There are also some other data that can be used for practice:
 * sakila: MySQL official sample movie rental data.
 * world: MySQL official sample world country and city data.
 
+## Data files
 
+| File | Contents |
+| --- | --- |
+| `data/game.sql` | Main course example: Three Kingdoms game characters |
+| `data/city_data.sql` | China province/city/district data with coordinates |
+| `data/company.sql` | MySQL official sample: company employees |
+| `data/sakila.sql` | MySQL official sample: film rental (~9 MB) |
+| `data/shop.sql` | Simple e-commerce data |
+| `data/sale.sql` | Sales data |
+| `data/world.sql` | MySQL official sample: world countries and cities |
+
+## Importing
+
+```bash
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS game;"
+mysql -u root -p game < data/game.sql
+```
